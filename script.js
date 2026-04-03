@@ -20,8 +20,6 @@ socket.onopen = () => {
 };
 
 
-};
-
 // receber jogada
 socket.onmessage = (event) => {
   const data = JSON.parse(event.data);
