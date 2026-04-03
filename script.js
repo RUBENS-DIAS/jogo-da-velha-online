@@ -1,4 +1,4 @@
-const socket = new WebSocket("ws://192.168.1.15:3000");
+const socket = new WebSocket("wss://jogo-da-velha-online-8nx8.onrender.com");
 
 let jogador = "X";
 let meuTurno = false;
@@ -16,17 +16,10 @@ status.innerText = "Conectando...";
 // conexão
 socket.onopen = () => {
   console.log("Conectado!");
+  status.innerText = "Aguardando outro jogador...";
+};
 
-  if (!window.playerCount) {
-    jogador = "X";
-    meuTurno = true;
-    status.innerText = "Você é X (sua vez)";
-    window.playerCount = 1;
-  } else {
-    jogador = "O";
-    meuTurno = false;
-    status.innerText = "Você é O (aguarde)";
-  }
+
 };
 
 // receber jogada

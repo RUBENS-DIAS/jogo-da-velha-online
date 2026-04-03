@@ -1,8 +1,13 @@
 const WebSocket = require("ws");
 
-const wss = new WebSocket.Server({ port: 3000 });
+const port = process.env.PORT || 3000;
 
-console.log("Servidor rodando na porta 3000");
+// ⚠️ cria servidor HTTP (obrigatório no Render)
+const server = require("http").createServer();
+
+const wss = new WebSocket.Server({ server });
+
+console.log("Servidor rodando...");
 
 let players = [];
 
@@ -29,4 +34,9 @@ wss.on("connection", (ws) => {
     players = players.filter(p => p !== ws);
     console.log("Jogador saiu");
   });
+});
+
+// 🔥 ESSENCIAL PRO RENDER
+server.listen(port, () => {
+  console.log("Rodando na porta " + port);
 });
